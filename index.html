@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a18">
+    <meta name="description" content="Challenge your mind in Memory Quest, a neon arcade memory matching game.">
+    <title>Memory Quest | Neon Arcade</title>
+    <link rel="shortcut icon" type="image/png" href="Images/fevicon.PNG">
+    <link rel="stylesheet" href="gameStyle.css">
+    <script src="gameScript.js" defer></script>
+</head>
+<body>
+    <svg class="icon-definitions" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-star" viewBox="0 0 48 48"><path d="m24 4 5.7 12.1L43 18l-9.5 9.2L35.8 41 24 34.7 12.2 41l2.3-13.8L5 18l13.3-1.9L24 4Z"/></symbol>
+        <symbol id="icon-planet" viewBox="0 0 48 48"><circle cx="25" cy="23" r="11"/><ellipse cx="24" cy="25" rx="20" ry="7" transform="rotate(-20 24 25)"/><circle cx="30" cy="18" r="2"/></symbol>
+        <symbol id="icon-gem" viewBox="0 0 48 48"><path d="m8 17 7-9h18l7 9-16 23L8 17Z"/><path d="M8 17h32M15 8l5 9 4 23 9-32M20 17h4"/></symbol>
+        <symbol id="icon-bolt" viewBox="0 0 48 48"><path d="M27 4 10 27h12l-2 17 18-25H26l1-15Z"/></symbol>
+        <symbol id="icon-flower" viewBox="0 0 48 48"><circle cx="24" cy="13" r="6"/><circle cx="34" cy="21" r="6"/><circle cx="30" cy="33" r="6"/><circle cx="18" cy="33" r="6"/><circle cx="14" cy="21" r="6"/><circle cx="24" cy="23" r="4"/><path d="M24 37v7m0-3c-4-4-8-3-10-2m10 2c4-4 8-3 10-2"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 48 48"><path d="M36 31A17 17 0 0 1 17 7 18 18 0 1 0 36 31Z"/><path d="m32 8 1.5 3.5L37 13l-3.5 1.5L32 18l-1.5-3.5L27 13l3.5-1.5L32 8Zm8 15 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="m27 21 13-13m-7 0h7v7"/></symbol>
+        <symbol id="icon-heart" viewBox="0 0 48 48"><path d="M24 40 8 25C-1 15 13 3 23 14L24 15l1-1C35 3 49 15 40 25L24 40Z"/><path d="M12 24h7l3-6 5 13 3-7h6"/></symbol>
+        <symbol id="icon-leaf" viewBox="0 0 48 48"><path d="M40 7C22 7 9 12 8 27c0 8 6 13 13 12C36 37 40 22 40 7Z"/><path d="M8 42c7-12 15-19 26-27M19 30l-1-9m9 2 8-1"/></symbol>
+        <symbol id="icon-trophy" viewBox="0 0 48 48"><path d="M14 7h20v10c0 9-4 14-10 14s-10-5-10-14V7Zm10 24v8m-9 4h18m-14-4h10M14 11H7v5c0 6 3 9 9 9m18-14h7v5c0 6-3 9-9 9"/></symbol>
+        <symbol id="icon-crown" viewBox="0 0 48 48"><path d="m6 13 11 9 7-14 7 14 11-9-5 25H11L6 13Z"/><path d="M12 33h24m-19-9 3 9m13-9-3 9"/></symbol>
+        <symbol id="icon-shell" viewBox="0 0 48 48"><path d="M7 36c0-12 7-23 17-28 10 5 17 16 17 28H7Z"/><path d="M24 8v28M13 16l7 20m15-20-7 20m-16-9 13 9m16-9-13 9"/></symbol>
+        <symbol id="icon-music" viewBox="0 0 48 48"><path d="M20 35V9l21-4v26M20 15l21-4"/><ellipse cx="13" cy="36" rx="7" ry="5"/><ellipse cx="34" cy="32" rx="7" ry="5"/></symbol>
+        <symbol id="icon-flame" viewBox="0 0 48 48"><path d="M26 5c2 10-8 12-5 22 2-4 5-6 8-8 8 9 11 15 7 22-3 5-8 7-13 7-10 0-17-7-17-17 0-8 6-15 13-21-1 8 2 11 5 12 4-5 4-11 2-17Z"/><path d="M25 29c4 5 5 8 2 13-1 2-4 3-6 2-5-2-5-8 4-15Z"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v6m0 28v6M4 24h6m28 0h6M10 10l5 5m18 18 5 5m0-28-5 5M15 33l-5 5"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 48 48"><path d="M24 5 40 11v12c0 10-7 17-16 21C15 40 8 33 8 23V11l16-6Z"/><path d="m16 24 5 5 11-12"/></symbol>
+        <symbol id="icon-puzzle" viewBox="0 0 48 48"><path d="M8 8h11c-2 7 2 10 6 9 4-1 5-5 3-9h12v12c-7-2-10 2-9 6 1 4 5 5 9 3v11H28c2-7-2-10-6-9-4 1-5 5-3 9H8V28c7 2 10-2 9-6-1-4-5-5-9-3V8Z"/></symbol>
+        <symbol id="icon-rocket" viewBox="0 0 48 48"><path d="M27 7c7-4 14-4 14-4s0 7-4 14L24 34l-10-10L27 7Z"/><circle cx="31" cy="13" r="4"/><path d="m14 24-7 2-4 9 12-3m9 2-2 7-9 4 3-12M10 38l-5 5"/></symbol>
+    </svg>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="#" id="brand-home" aria-label="Memory Quest home">
+            <span class="brand-mark" aria-hidden="true">M<span>Q</span></span>
+            <span class="brand-name">MEMORY<span>QUEST</span></span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+            <a href="#modes" id="nav-modes">Game modes</a>
+            <a href="#how-to-play">How to play</a>
+            <span class="online-status"><span></span> READY TO PLAY</span>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome-screen" id="welcome-screen">
+            <div class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT BRAIN-POWER BOOST</p>
+                    <h1>MEMORY<br><span>QUEST</span></h1>
+                    <p class="hero-subtitle">Challenge Your Mind.<br>Match Every Pair.</p>
+                    <p class="hero-description">Flip, focus, and find your flow. A fresh memory challenge is only one move away.</p>
+                    <button class="button button-primary hero-play" id="play-now" type="button">
+                        <span>Play now</span><span class="button-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <div class="hero-note"><span class="sparkle" aria-hidden="true">✦</span> PICK YOUR PACE. BEAT YOUR BEST.</div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="orbit orbit-outer"></div>
+                    <div class="orbit orbit-inner"></div>
+                    <div class="float-card float-card-one"><span>✦</span></div>
+                    <div class="float-card float-card-two"><span>◈</span></div>
+                    <div class="float-card float-card-three"><span>✿</span></div>
+                    <div class="showcase-card">
+                        <div class="showcase-top"><span>MEMORY CORE</span><span class="live-dot"></span></div>
+                        <div class="showcase-symbol">✦</div>
+                        <div class="showcase-bottom"><span>01</span><span>FOCUS MODE</span></div>
+                    </div>
+                    <div class="art-caption"><span class="caption-line"></span> TRAIN YOUR MIND, ONE MATCH AT A TIME</div>
+                </div>
+            </div>
+
+            <section class="modes-section" id="modes">
+                <div class="section-heading">
+                    <div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>SELECT A <span>GAME MODE</span></h2></div>
+                    <p class="section-aside">Five levels. One sharp mind.<br>How far will you go?</p>
+                </div>
+                <div class="mode-grid">
+                    <article class="mode-card mode-easy">
+                        <div class="mode-card-top"><span class="mode-index">01 / STARTER</span><span class="mode-icon">✧</span></div>
+                        <h3>Easy</h3><p class="mode-grid-size">3 × 4 <span>· 6 PAIRS</span></p>
+                        <p class="mode-description">A relaxed warm-up to get in the zone.</p>
+                        <button class="mode-play" data-mode="easy" type="button">Play easy <span>↗</span></button>
+                    </article>
+                    <article class="mode-card mode-medium">
+                        <div class="mode-card-top"><span class="mode-index">02 / CASUAL</span><span class="mode-icon">✦</span></div>
+                        <h3>Medium</h3><p class="mode-grid-size">4 × 4 <span>· 8 PAIRS</span></p>
+                        <p class="mode-description">Find your rhythm with a little more to remember.</p>
+                        <button class="mode-play" data-mode="medium" type="button">Play medium <span>↗</span></button>
+                    </article>
+                    <article class="mode-card mode-advanced">
+                        <div class="mode-card-top"><span class="mode-index">03 / SKILLED</span><span class="mode-icon">◈</span></div>
+                        <h3>Advanced</h3><p class="mode-grid-size">4 × 5 <span>· 10 PAIRS</span></p>
+                        <p class="mode-description">A proper test of attention and recall.</p>
+                        <button class="mode-play" data-mode="advanced" type="button">Play advanced <span>↗</span></button>
+                    </article>
+                    <article class="mode-card mode-hard">
+                        <div class="mode-card-top"><span class="mode-index">04 / EXPERT</span><span class="mode-icon">✺</span></div>
+                        <h3>Hard</h3><p class="mode-grid-size">5 × 6 <span>· 15 PAIRS</span></p>
+                        <p class="mode-description">Stay sharp. Every move counts now.</p>
+                        <button class="mode-play" data-mode="hard" type="button">Play hard <span>↗</span></button>
+                    </article>
+                    <article class="mode-card mode-expert">
+                        <div class="mode-card-top"><span class="mode-index">05 / LEGENDARY</span><span class="mode-icon">✹</span></div>
+                        <h3>Expert</h3><p class="mode-grid-size">6 × 6 <span>· 18 PAIRS</span></p>
+                        <p class="mode-description">The ultimate memory quest. Ready?</p>
+                        <button class="mode-play" data-mode="expert" type="button">Play expert <span>↗</span></button>
+                    </article>
+                </div>
+            </section>
+
+            <section class="how-section" id="how-to-play">
+                <div><p class="eyebrow">THREE STEPS. ZERO STRESS.</p><h2>HOW TO <span>PLAY</span></h2></div>
+                <div class="how-steps">
+                    <div class="how-step"><span>01</span><div><h3>Flip</h3><p>Reveal two cards on each turn.</p></div></div>
+                    <div class="how-step"><span>02</span><div><h3>Remember</h3><p>Keep track of what you've seen.</p></div></div>
+                    <div class="how-step"><span>03</span><div><h3>Match</h3><p>Clear the board to claim your best.</p></div></div>
+                </div>
+            </section>
+        </section>
+
+        <section class="game-screen" id="game-screen" hidden>
+            <div class="game-toolbar">
+                <button class="text-button" id="home-button" type="button"><span aria-hidden="true">←</span> Home</button>
+                <div class="game-mode-label"><span class="live-dot"></span><span id="current-mode">EASY MODE</span></div>
+                <div class="game-actions">
+                    <button class="icon-button" id="sound-button" type="button" aria-label="Mute sounds" title="Toggle sound"><span id="sound-icon" aria-hidden="true">♫</span></button>
+                    <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause game"><span aria-hidden="true">Ⅱ</span></button>
+                    <button class="icon-button" id="restart-button" type="button" aria-label="Restart game" title="Restart game"><span aria-hidden="true">↻</span></button>
+                </div>
+            </div>
+            <div class="game-heading">
+                <div><p class="eyebrow">FIND EVERY MATCH</p><h1>STAY <span>FOCUSED.</span></h1></div>
+                <p class="best-score">PERSONAL BEST <strong id="best-score">—</strong></p>
+            </div>
+            <div class="stats-grid" aria-label="Game statistics">
+                <article class="stat-card"><span class="stat-icon stat-time" aria-hidden="true">◷</span><div><span class="stat-label">TIME</span><strong id="time-stat">00:00</strong></div></article>
+                <article class="stat-card"><span class="stat-icon stat-moves" aria-hidden="true">↗</span><div><span class="stat-label">MOVES</span><strong id="moves-stat">0</strong></div></article>
+                <article class="stat-card"><span class="stat-icon stat-pairs" aria-hidden="true">✦</span><div><span class="stat-label">MATCHED</span><strong><span id="pairs-stat">0</span><small id="pairs-total"> / 6</small></strong></div></article>
+                <article class="stat-card"><span class="stat-icon stat-accuracy" aria-hidden="true">◎</span><div><span class="stat-label">ACCURACY</span><strong id="accuracy-stat">—</strong></div></article>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Matched pairs" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><span id="progress-bar"></span></div>
+            <div class="board-wrap"><div class="game-board" id="game-board" aria-label="Memory game board"></div></div>
+            <p class="board-hint"><span class="sparkle" aria-hidden="true">✦</span> TAKE A BREATH. TRUST YOUR MEMORY.</p>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+        <section class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-confetti" id="modal-confetti" aria-hidden="true"></div>
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">×</button>
+            <div class="modal-content" id="modal-content"></div>
+        </section>
+    </div>
+    <footer class="site-footer"><span>MEMORY QUEST <span class="footer-dot">·</span> NEON ARCADE</span><span>BUILT FOR YOUR BRAIN <span class="sparkle">✦</span></span></footer>
+</body>
+</html>
