@@ -17,13 +17,15 @@ jobs:
       - name: Validate project files
         run: |
           test -f index.html
+          test -f gameStyle.css
+          test -d Images
+          test -d fonts
           test -f Dockerfile
           test -f nginx.conf
-          echo "Source files verified"
+          echo "All project files verified"
 
       - name: Build Docker image
-        run: |
-          docker build -t memory-quest:${{ github.sha }} .
+        run: docker build -t memory-quest:${{ github.sha }} .
 
       - name: Trivy filesystem scan
         uses: aquasecurity/trivy-action@v0.36.0
