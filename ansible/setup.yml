@@ -1,0 +1,26 @@
+---
+- name: Configure and verify Memory Quest Kubernetes nodes
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Check operating system
+      ansible.builtin.raw: uname -a
+      changed_when: false
+
+    - name: Check K3s service
+      ansible.builtin.raw: |
+        if systemctl is-active --quiet k3s; then
+          echo "K3S_SERVER_RUNNING"
+        elif systemctl is-active --quiet k3s-agent; then
+          echo "K3S_AGENT_RUNNING"
+        else
+          echo "K3S_SERVICE_NOT_RUNNING"
+          exit 1
+        fi
+      register: k3s_status
+      changed_when: false
+
+    - name: Display K3s service status
+      ansible.builtin.debug:
+        var: k3s_status.stdout

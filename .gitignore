@@ -13,3 +13,21 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+ansible/inventory.ini
+
+# AWS and Terraform sensitive/local files
+ansible/inventory.ini
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+.terraform/
+.terraform.lock.hcl.backup
+
+# Credentials and local secrets
+.aws/
+.env
+.env.*
+*.pem
+*.key
